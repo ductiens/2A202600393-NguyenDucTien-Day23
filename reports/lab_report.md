@@ -2,9 +2,9 @@
 
 ## 1. Team / student
 
-- Name: _(fill in)_
-- Repo/commit: _(fill in)_
-- Date: _(fill in)_
+- Name: Nguyễn Đức Tiến
+- Repo/commit: https://github.com/ductiens/2A202600393-NguyenDucTien-Day23
+- Date: 11/5/2026
 
 ## 2. Architecture
 
