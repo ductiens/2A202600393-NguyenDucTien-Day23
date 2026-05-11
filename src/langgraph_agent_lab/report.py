@@ -61,6 +61,12 @@ Design goals:
 - Human approval for risky operations before tool execution
 - Append-only event/error history for observability and grading evidence
 
+### Architecture Diagram
+
+![LangGraph Workflow Diagram](./graph.png)
+
+_Source graph definition: `reports/graph.mmd`_
+
 ## 3. State schema
 
 {state_table}
@@ -89,12 +95,15 @@ Risky routes always pass through `approval`. If not approved, flow does not exec
 ## 6. Persistence / recovery evidence
 
 The project supports `memory` checkpointer by default and `sqlite` checkpointer for persistence extension. Each run uses a unique `thread_id` (`thread-<scenario_id>`) for checkpoint/thread isolation.
+Detailed checkpoint evidence can be generated via CLI and saved to `reports/persistence_evidence.md`.
 
 ## 7. Extension work
 
 - Implemented SQLite checkpointer path (`SqliteSaver` with WAL mode).
 - Added richer observability metadata in events (attempt, backoff, idempotency key).
 - Added structured tool result/evaluation pattern to support retry analysis.
+- Exported graph diagram as Mermaid evidence: `reports/graph.mmd`.
+- Added checkpoint history evidence artifact: `reports/persistence_evidence.md`.
 
 ## 8. Improvement plan
 

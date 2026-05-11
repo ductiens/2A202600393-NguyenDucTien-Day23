@@ -24,6 +24,12 @@ Design goals:
 - Human approval for risky operations before tool execution
 - Append-only event/error history for observability and grading evidence
 
+### Architecture Diagram
+
+![LangGraph Workflow Diagram](./graph.png)
+
+_Source graph definition: `reports/graph.mmd`_
+
 ## 3. State schema
 
 | Field | Reducer | Why |
@@ -41,20 +47,20 @@ Design goals:
 
 - Total scenarios: 7
 - Success rate: 100.00%
-- Average nodes visited: 6.57
-- Total retries: 4
-- Total interrupts: 2
-- Resume success: False
+- Average nodes visited: 13.14
+- Total retries: 8
+- Total interrupts: 4
+- Resume success: True
 
 | Scenario | Expected route | Actual route | Success | Retries | Interrupts |
 |---|---|---|---:|---:|---:|
 | S01_simple | simple | simple | yes | 0 | 0 |
 | S02_tool | tool | tool | yes | 0 | 0 |
 | S03_missing | missing_info | missing_info | yes | 0 | 0 |
-| S04_risky | risky | risky | yes | 0 | 1 |
-| S05_error | error | error | yes | 3 | 0 |
-| S06_delete | risky | risky | yes | 0 | 1 |
-| S07_dead_letter | error | error | yes | 1 | 0 |
+| S04_risky | risky | risky | yes | 0 | 2 |
+| S05_error | error | error | yes | 6 | 0 |
+| S06_delete | risky | risky | yes | 0 | 2 |
+| S07_dead_letter | error | error | yes | 2 | 0 |
 
 ## 5. Failure analysis
 
@@ -67,12 +73,15 @@ Risky routes always pass through `approval`. If not approved, flow does not exec
 ## 6. Persistence / recovery evidence
 
 The project supports `memory` checkpointer by default and `sqlite` checkpointer for persistence extension. Each run uses a unique `thread_id` (`thread-<scenario_id>`) for checkpoint/thread isolation.
+Detailed checkpoint evidence can be generated via CLI and saved to `reports/persistence_evidence.md`.
 
 ## 7. Extension work
 
 - Implemented SQLite checkpointer path (`SqliteSaver` with WAL mode).
 - Added richer observability metadata in events (attempt, backoff, idempotency key).
 - Added structured tool result/evaluation pattern to support retry analysis.
+- Exported graph diagram as Mermaid evidence: `reports/graph.mmd`.
+- Added checkpoint history evidence artifact: `reports/persistence_evidence.md`.
 
 ## 8. Improvement plan
 
