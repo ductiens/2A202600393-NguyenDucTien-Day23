@@ -41,8 +41,8 @@ class ApprovalDecision(BaseModel):
 class AgentState(TypedDict, total=False):
     """LangGraph state.
 
-    TODO(student): decide which fields should be append-only and which should be overwritten.
-    The current annotations give a safe starting point for auditability.
+    Append-only reducers are used for audit collections (`messages`, `tool_results`,
+    `errors`, `events`). Scalar fields are overwritten with the latest decision/state.
     """
 
     thread_id: str
